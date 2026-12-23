@@ -1,0 +1,41 @@
+name: Commit Cruise
+description: Drive through your year on GitHub. An animated picture for your profile README, redrawn every day.
+author: sahandmusanezhad
+branding:
+  icon: navigation
+  color: red
+
+inputs:
+  user:
+    description: Whose year to draw. The owner of the repository when left out.
+    default: ${{ github.repository_owner }}
+  car:
+    description: The colour of the car. One of red, orange, yellow, green, blue, purple, pink, white and black, or a code in quotes like "#3FB950".
+    default: red
+  hide:
+    description: What to leave out, with commas between. Any of streak, pull-requests, stars, followers and languages.
+    default: ""
+  branch:
+    description: The branch the picture is saved on, as drive.svg. Other files on that branch are left alone.
+    default: commit-cruise
+  token:
+    description: What it asks GitHub with and saves the picture with. The job's own token is enough.
+    default: ${{ github.token }}
+
+outputs:
+  url:
+    description: The address of the picture.
+    value: ${{ steps.cruise.outputs.url }}
+
+runs:
+  using: composite
+  steps:
+    - id: cruise
+      shell: bash
+      run: cd "$GITHUB_ACTION_PATH" && python3 -m cruise --user="$CRUISE_USER" --car="$CRUISE_CAR" --hide="$CRUISE_HIDE" --branch="$CRUISE_BRANCH"
+      env:
+        CRUISE_USER: ${{ inputs.user }}
+        CRUISE_CAR: ${{ inputs.car }}
+        CRUISE_HIDE: ${{ inputs.hide }}
+        CRUISE_BRANCH: ${{ inputs.branch }}
+        GITHUB_TOKEN: ${{ inputs.token }}

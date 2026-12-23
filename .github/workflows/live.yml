@@ -1,0 +1,21 @@
+name: Live example
+
+# Draws its owner's year with this very action, for "A real one" in the README. It is the test that the action works
+# with the GitHub of today, too: when it fails, something has changed.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "41 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cruise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./
