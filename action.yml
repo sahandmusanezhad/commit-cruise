@@ -30,7 +30,8 @@ outputs:
 runs:
   using: composite
   steps:
-    - id: cruise
+    - name: Draw the year and save it
+      id: cruise
       shell: bash
       run: cd "$GITHUB_ACTION_PATH" && python3 -m cruise --user="$CRUISE_USER" --car="$CRUISE_CAR" --hide="$CRUISE_HIDE" --branch="$CRUISE_BRANCH"
       env:

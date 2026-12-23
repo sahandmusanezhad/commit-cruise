@@ -53,6 +53,11 @@ class Ask(WithGitHub):
         with self.assertRaisesRegex(github.Trouble, "token"):
             github.ask("octocat", "t")
 
+    def test_an_answer_without_a_user(self):
+        self.fake.answers = [(200, {"data": {"user": None}})] * 2
+        with self.assertRaises(github.Trouble):
+            github.ask("octocat", "t")
+
     def test_it_gives_up_in_the_end(self):
         self.fake.answers = [(502, {})] * 2 * github.TRIES
         with self.assertRaisesRegex(github.Trouble, "octocat"):

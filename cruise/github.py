@@ -77,8 +77,9 @@ def ask(login, token):
             errors = answer.get("errors") or []
             if any(e.get("type") == "NOT_FOUND" and e.get("path") == ["user"] for e in errors):
                 raise Trouble(f"There is no GitHub user called {login}. If that is an organization, set `user` to the login of a person.")
-            if status == 200 and not errors:
-                return answer["data"]["user"]
+            user = (answer.get("data") or {}).get("user")
+            if user and not errors:
+                return user
             said = "; ".join(str(e.get("message")) for e in errors) or f"{status} {answer.get('message', '')}"
             # GitHub's own trouble comes with a 200 too, so only its words tell it from a question it will not answer
             passing = any(e.get("type") in ("RATE_LIMITED", "RATE_LIMIT") or str(e.get("message")).startswith("Something went wrong") for e in errors)

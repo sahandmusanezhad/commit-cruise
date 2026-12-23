@@ -81,7 +81,7 @@ If you like the view, a star helps other people find the road.
 
 **Does it get along with my other tools?** Yes. If you point `branch` at a branch that something else uses, the files already there stay.
 
-**What does the job do with `contents: write`?** It saves the picture, and nothing else. The code is [a few hundred lines of Python](cruise) without a single dependency. If you like, use a commit's full hash in place of `v1`.
+**What does the job do with `contents: write`?** It saves the picture, and nothing else. The code is [under a thousand lines of Python](cruise) without a single dependency. If you like, use a commit's full hash in place of `v1`.
 
 **The picture stopped changing.** GitHub pauses daily jobs in a public repository after 60 days without activity. Open the job in the **Actions** tab and press **Enable workflow**.
 
@@ -97,7 +97,7 @@ cd commit-cruise
 python3 -m cruise --demo --car purple --out drive.svg
 ```
 
-`python3 -m unittest` runs the tests, and `python3 examples/draw.py` draws the pictures on this page again after a change.
+`python3 -m unittest` runs the tests, and `python3 examples/draw.py` draws the pictures on this page again after a change. Ideas and pull requests are welcome.
 
 ## Thanks
 
