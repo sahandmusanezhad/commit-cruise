@@ -11,12 +11,14 @@ permissions:
 jobs:
   checks:
     name: Python ${{ matrix.python }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.on }}
     timeout-minutes: 5
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.9", "3.14"]       # the oldest one it promises, and a new one
+        include:
+          - {python: "3.9", on: ubuntu-24.04}      # the oldest one the README promises; newer runners no longer have it
+          - {python: "3.14", on: ubuntu-latest}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
